@@ -85,7 +85,7 @@ export default function AuthScreen({ navigation }: any) {
           style={{ flex: 1, justifyContent: 'center' }}
         >
           <View style={styles.card}>
-            <Text style={styles.title}>Sysmain-ANI</Text>
+            <Text style={styles.title}>Welcome to JeFLix - A CRUD/SUPABASE PROJECT</Text>
             <Text style={styles.subtitle}>Your Thoughts, Animated</Text>
 
             <View style={styles.inputWrapper}>

@@ -266,7 +266,7 @@ export default function HomeScreen({ navigation }: any) {
     }
   };
 
-  /* ------------------- DELETE (WORKS) ------------------- */
+  /* ------------------- DELETE ------------------- */
   const handleDelete = async (id: string) => {
     Alert.alert('Delete Note', 'This action cannot be undone.', [
       { text: 'Cancel', style: 'cancel' },
@@ -278,7 +278,7 @@ export default function HomeScreen({ navigation }: any) {
           if (error) {
             Alert.alert('Delete Failed', error.message);
           } else {
-            await fetchNotes(); // Force refresh
+            await fetchNotes();
           }
         },
       },
@@ -311,7 +311,7 @@ export default function HomeScreen({ navigation }: any) {
         {item.image_url && (
           <Image
             source={{ uri: item.image_url }}
-            style={styles.mediaImage}
+            style={styles.media}
             resizeMode="contain"
           />
         )}
@@ -319,7 +319,7 @@ export default function HomeScreen({ navigation }: any) {
         {item.video_url && (
           <Video
             source={{ uri: item.video_url }}
-            style={styles.mediaVideo}
+            style={styles.media}
             useNativeControls
             resizeMode="contain"
             isLooping={false}
@@ -348,8 +348,9 @@ export default function HomeScreen({ navigation }: any) {
       <LinearGradient colors={['#1a1a2e', '#16213e', '#0f3460']} style={styles.container}>
         <SakuraPetals />
 
+        {/* HEADER */}
         <View style={styles.header}>
-          <Text style={styles.title}>Sysmain-ANI</Text>
+          <Text style={styles.title}>JeFLix Project</Text>
           <TouchableOpacity onPress={() => supabase.auth.signOut()} style={styles.signOutBtn}>
             <LinearGradient colors={['#ff6ec7', '#7873f5']} style={styles.signOutGradient}>
               <Text style={styles.signOutText}>Sign Out</Text>
@@ -357,22 +358,23 @@ export default function HomeScreen({ navigation }: any) {
           </TouchableOpacity>
         </View>
 
-        {/* SCROLLABLE FLATLIST */}
-        <FlatList
-          data={notes}
-          renderItem={renderNote}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={notes.length === 0 ? styles.emptyList : styles.list}
-          ListEmptyComponent={
-            <View style={styles.empty}>
-              <Text style={styles.emptyText}>No notes yet. Tap + to create one!</Text>
-            </View>
-          }
-          showsVerticalScrollIndicator={true}
-          style={styles.flatList} // Critical for scroll
-        />
+        {/* MAIN CONTENT - FLEX 1 + POINTER EVENTS */}
+        <View style={styles.content} pointerEvents="box-none">
+          <FlatList
+            data={notes}
+            renderItem={renderNote}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={styles.list}
+            ListEmptyComponent={
+              <View style={styles.empty}>
+                <Text style={styles.emptyText}>No notes yet. Tap + to create one!</Text>
+              </View>
+            }
+            showsVerticalScrollIndicator={true}
+          />
+        </View>
 
-        {/* FAB - FULLY VISIBLE */}
+        {/* STICKY + BUTTON - ALWAYS ON TOP */}
         <Animated.View style={[styles.fab, { transform: [{ scale: fabScale }] }]}>
           <TouchableOpacity
             onPress={() => {
@@ -385,7 +387,7 @@ export default function HomeScreen({ navigation }: any) {
           </TouchableOpacity>
         </Animated.View>
 
-        {/* Modal */}
+        {/* MODAL */}
         <Modal visible={modalVisible} transparent animationType="slide">
           <View style={styles.modalOverlay}>
             <View style={styles.modalCard}>
@@ -509,19 +511,14 @@ const styles = StyleSheet.create({
   signOutGradient: { paddingHorizontal: 16, paddingVertical: 8 },
   signOutText: { color: '#fff', fontWeight: 'bold', fontSize: 14 },
 
-  // SCROLLABLE FLATLIST
-  flatList: {
-    flex: 1, // Critical!
+  // MAIN CONTENT - FLEX 1
+  content: {
+    flex: 1,
   },
   list: {
+    flexGrow: 1,        // Scroll even with 2 items
     paddingHorizontal: 16,
-    paddingBottom: 140, // Space for FAB
-    flexGrow: 1,
-  },
-  emptyList: {
-    flex: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 16,
+    paddingBottom: 100, // Space for FAB
   },
   empty: { alignItems: 'center', marginTop: 100 },
   emptyText: { color: '#aaa', fontSize: 16, textAlign: 'center' },
@@ -541,18 +538,12 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   noteText: { color: '#fff', fontSize: 16, marginBottom: 8 },
-  mediaImage: {
+  media: {
     width: '100%',
     height: 200,
     borderRadius: 12,
     marginTop: 8,
     backgroundColor: '#000',
-  },
-  mediaVideo: {
-    width: '100%',
-    height: 200,
-    borderRadius: 12,
-    marginTop: 8,
   },
   noteActions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 12, gap: 12 },
   actionBtn: {
@@ -564,11 +555,11 @@ const styles = StyleSheet.create({
   deleteBtn: { backgroundColor: 'rgba(255,0,0,0.3)' },
   actionText: { color: '#fff', fontSize: 12, fontWeight: '600' },
 
-  // FAB - FULLY VISIBLE
+  // STICKY FAB - ALWAYS VISIBLE
   fab: {
     position: 'absolute',
     right: 24,
-    bottom: 100, // Above bottom nav
+    bottom: 30,
     width: 64,
     height: 64,
     borderRadius: 32,
@@ -576,6 +567,7 @@ const styles = StyleSheet.create({
     shadowColor: '#ff6ec7',
     shadowOpacity: 0.8,
     shadowRadius: 20,
+    zIndex: 1000,
   },
   fabButton: {
     flex: 1,

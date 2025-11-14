@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "NotesApp",
+    "name": "JeFLix",
     "slug": "NotesApp",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -21,7 +21,8 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.devnik213.NotesApp"
     },
     "web": {
       "favicon": "./assets/favicon.png"
