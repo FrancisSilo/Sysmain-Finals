@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "NotesApp",
+    "slug": "NotesApp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "supabaseUrl": "https://wpqnxjkfzptgtujfvypy.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndwcW54amtmenB0Z3R1amZ2eXB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI5NzA3NTEsImV4cCI6MjA3ODU0Njc1MX0.wwLsSu7VCDpdXHQFbCVOE_K1MAzPfvg94jHcTrtG1VI",
+      "eas": {
+        "projectId": "9ca68231-b185-4aa5-a84c-b76966d0e2d6"
+      }
+    },
+    "plugins": [
+      "expo-video"
+    ]
+  }
+}
