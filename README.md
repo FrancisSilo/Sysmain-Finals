@@ -12,6 +12,7 @@
 | **Jose Marie Abalos**                  | Backend & Supabase       |
 | **Efren Cimafranca**                   | QA & Testing             |
 | **Justin Josh Villarin**               | Mobile & Animation       |
+| **Jayvaughn Ramirez**                  | Ideas                    |
 
 ---
 
